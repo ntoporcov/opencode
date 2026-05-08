@@ -161,6 +161,7 @@ export function Prompt(props: PromptProps) {
   const dimensions = useTerminalDimensions()
   const { theme, syntax } = useTheme()
   const kv = useKV()
+  const [autoaccept, setAutoaccept] = kv.signal<"none" | "edit">("permission_auto_accept", "edit")
   const animationsEnabled = createMemo(() => kv.get("animations_enabled", true))
   const list = createMemo(() => props.placeholders?.normal ?? [])
   const shell = createMemo(() => props.placeholders?.shell ?? [])
@@ -409,6 +410,15 @@ export function Prompt(props: PromptProps) {
   const promptCommands = createMemo(() =>
     [
       {
+        title: autoaccept() === "none" ? "Enable autoedit" : "Disable autoedit",
+        name: "permission.auto_accept.toggle",
+        category: "Agent",
+        run: () => {
+          setAutoaccept(() => (autoaccept() === "none" ? "edit" : "none"))
+          dialog.clear()
+        },
+      },
+      {
         title: "Clear prompt",
         name: "prompt.clear",
         category: "Prompt",
@@ -629,11 +639,12 @@ export function Prompt(props: PromptProps) {
   }))
 
   useBindings(() => ({
-    enabled: command.matcher,
-    bindings: keymapConfig.pick("prompt", [
-      "prompt.submit",
-      "prompt.editor",
-      "prompt.editor_context.clear",
+      enabled: command.matcher,
+      bindings: keymapConfig.pick("prompt", [
+        "permission.auto_accept.toggle",
+        "prompt.submit",
+        "prompt.editor",
+        "prompt.editor_context.clear",
       "prompt.stash",
       "prompt.stash.pop",
       "prompt.stash.list",
@@ -1592,6 +1603,11 @@ export function Prompt(props: PromptProps) {
                 <box flexDirection="row" gap={1} alignItems="center">
                   {props.right}
                 </box>
+              </Show>
+              <Show when={autoaccept() === "edit"}>
+                <text>
+                  <span style={{ fg: theme.warning }}>autoedit</span>
+                </text>
               </Show>
             </box>
           </box>

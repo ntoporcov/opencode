@@ -139,6 +139,7 @@ const SessionKeymapSection = {
 }
 
 const PromptKeymapSection = {
+  "permission.auto_accept.toggle": keymapBinding("none"),
   "prompt.submit": keymapBinding("none"),
   "prompt.editor": keymapBinding("<leader>e"),
   "prompt.editor_context.clear": keymapBinding("none"),

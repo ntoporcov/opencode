@@ -57,6 +57,7 @@ const KeybindsSchema = Schema.Struct({
   model_cycle_recent_reverse: keybind("shift+f2", "Previous recently used model"),
   model_cycle_favorite: keybind("none", "Next favorite model"),
   model_cycle_favorite_reverse: keybind("none", "Previous favorite model"),
+  permission_auto_accept_toggle: keybind("none", "Toggle auto-accept for edit permissions"),
   command_list: keybind("ctrl+p", "List available commands"),
   "dialog.select.prev": keybind("up,ctrl+p", "Move to previous dialog item"),
   "dialog.select.next": keybind("down,ctrl+n", "Move to next dialog item"),

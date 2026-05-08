@@ -135,6 +135,7 @@ export function create(keybinds: LegacyKeybinds): KeymapConfigInput {
   add(config, "session", "session.child.previous", keybinds.session_child_cycle_reverse)
 
   add(config, "prompt", "session.interrupt", keybinds.session_interrupt)
+  add(config, "prompt", "permission.auto_accept.toggle", keybinds.permission_auto_accept_toggle)
   add(config, "prompt", "prompt.clear", keybinds.input_clear)
   add(config, "prompt", "prompt.paste", bindingWith(keybinds.input_paste, { preventDefault: false }))
   add(config, "prompt", "prompt.history.previous", keybinds.history_previous)
